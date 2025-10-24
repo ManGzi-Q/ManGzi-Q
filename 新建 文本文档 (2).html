@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UFC 321女子草量级冠军战分析 - 扬迪罗巴vs邓恩</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#1A1A1A',
+                        darker: '#121212',
+                        primary: '#E63946',
+                        secondary: '#1D3557',
+                        accent: '#457B9D',
+                        light: '#F1FAEE',
+                        muted: '#A8DADC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            .bg-gradient-ufc {
+                background: linear-gradient(135deg, #121212 0%, #1A1A1A 100%);
+            }
+            .card-hover {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            }
+            .nav-active {
+                border-left: 3px solid #E63946;
+                color: #E63946;
+                font-weight: 600;
+            }
+        }
+    </style>
+</head>
+<body class="bg-darker text-light font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="fixed top-0 left-0 right-0 bg-dark/95 backdrop-blur-md z-50 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-fighter-jet text-primary text-2xl"></i>
+                <h1 class="text-xl font-bold hidden md:block">UFC 321 分析</h1>
+            </div>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#background" class="hover:text-primary transition-colors">赛事背景</a></li>
+                    <li><a href="#history" class="hover:text-primary transition-colors">历史格局</a></li>
+                    <li><a href="#fighters" class="hover:text-primary transition-colors">选手分析</a></li>
+                    <li><a href="#matchup" class="hover:text-primary transition-colors">对阵分析</a></li>
+                    <li><a href="#prediction" class="hover:text-primary transition-colors">预测模型</a></li>
+                </ul>
+            </nav>
+            <button id="mobileMenuBtn" class="md:hidden text-light text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-dark border-t border-gray-800">
+            <ul class="container mx-auto px-4 py-2 space-y-3">
+                <li><a href="#background" class="block py-2 hover:text-primary transition-colors">赛事背景</a></li>
+                <li><a href="#history" class="block py-2 hover:text-primary transition-colors">历史格局</a></li>
+                <li><a href="#fighters" class="block py-2 hover:text-primary transition-colors">选手分析</a></li>
+                <li><a href="#matchup" class="block py-2 hover:text-primary transition-colors">对阵分析</a></li>
+                <li><a href="#prediction" class="block py-2 hover:text-primary transition-colors">预测模型</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 pt-24 pb-16">
+        <!-- 英雄区域 -->
+        <section class="mb-16">
+            <div class="bg-gradient-ufc rounded-xl p-6 md:p-10 shadow-2xl">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="md:w-1/2">
+                        <h1 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-4 text-shadow">
+                            UFC 321 女子草量级冠军战
+                        </h1>
+                        <h2 class="text-[clamp(1.2rem,3vw,1.8rem)] font-semibold mb-6 text-muted">
+                            扬迪罗巴 vs 邓恩
+                        </h2>
+                        <p class="text-lg mb-6">
+                            <i class="fa fa-calendar text-primary mr-2"></i> 2025年10月25日
+                        </p>
+                        <p class="text-lg mb-8">
+                            <i class="fa fa-map-marker text-primary mr-2"></i> 阿联酋阿布扎比 Etihad Arena
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#prediction" class="bg-primary hover:bg-primary/90 text-white font-semibold px-6 py-3 rounded-lg transition-all flex items-center">
+                                <i class="fa fa-bar-chart mr-2"></i> 查看预测
+                            </a>
+                            <a href="#fighters" class="bg-secondary hover:bg-secondary/90 text-white font-semibold px-6 py-3 rounded-lg transition-all flex items-center">
+                                <i class="fa fa-user-circle mr-2"></i> 选手分析
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                        <div class="bg-dark/70 backdrop-blur-sm rounded-lg p-6 card-hover border border-primary/30">
+                            <div class="text-center mb-4">
+                                <div class="w-24 h-24 mx-auto rounded-full bg-primary/20 flex items-center justify-center mb-3">
+                                    <i class="fa fa-female text-3xl text-primary"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">维尔娜·扬迪罗巴</h3>
+                                <p class="text-muted text-sm">1988.05.30 | 5'3"</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-3xl font-bold text-primary">19-3</p>
+                                <p class="text-sm text-muted">职业战绩</p>
+                            </div>
+                        </div>
+                        <div class="bg-dark/70 backdrop-blur-sm rounded-lg p-6 card-hover border border-secondary/30">
+                            <div class="text-center mb-4">
+                                <div class="w-24 h-24 mx-auto rounded-full bg-secondary/20 flex items-center justify-center mb-3">
+                                    <i class="fa fa-female text-3xl text-secondary"></i>
+                                </div>
+                                <h3 class="text-xl font-bold">麦肯齐·邓恩</h3>
+                                <p class="text-muted text-sm">1993.03.24 | 5'4"</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-3xl font-bold text-secondary">15-5</p>
+                                <p class="text-sm text-muted">职业战绩</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 赛事背景与研究目的 -->
+        <section id="background" class="mb-16 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3">
+                    <i class="fa fa-info text-primary"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold">赛事背景与研究目的</h2>
+            </div>
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg">
+                <p class="mb-4 text-lg">
+                    UFC 321将于<strong class="text-primary">2025年10月25日</strong>在阿联酋阿布扎比的Etihad Arena举行，作为该年度UFC在阿布扎比的第二场重要赛事。本次赛事的联合主赛是女子草量级冠军争夺战，由<strong class="text-primary">维尔娜·扬迪罗巴</strong>对阵<strong class="text-secondary">麦肯齐·邓恩</strong>，争夺因张伟丽放弃而空缺的草量级冠军头衔。
+                </p>
+                <p class="mb-4 text-lg">
+                    张伟丽放弃草量级冠军挑战蝇量级冠军的决定，标志着女子草量级进入了一个新的竞争时代。作为UFC历史上第7位草量级冠军，张伟丽在2022年11月重新夺回冠军后连续4次成功卫冕，其主动放弃为其他竞争者创造了历史性机遇。
+                </p>
+                <p class="text-lg">
+                    本研究旨在通过深入分析两位选手的历史战绩、技术特点、对阵记录以及级别竞争格局，为这场备受瞩目的冠军战提供基于数据的预测分析。通过梳理UFC女子草量级自2014年设立以来的历史演变，结合两位选手的职业生涯轨迹和最新状态，我们将从多个维度解读这场比赛的走向。
+                </p>
+            </div>
+        </section>
+
+        <!-- UFC女子草量级历史格局演变 -->
+        <section id="history" class="mb-16 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3">
+                    <i class="fa fa-history text-primary"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold">UFC女子草量级历史格局演变</h2>
+            </div>
+            
+            <!-- 冠军头衔的历史传承 -->
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center mr-2 text-primary">1</span>
+                    冠军头衔的历史传承
+                </h3>
+                <p class="mb-4">
+                    UFC女子草量级于<strong class="text-primary">2014年12月12日</strong>正式诞生，在《终极斗士》第20季决赛中，卡拉·埃斯帕扎击败罗斯·娜玛尤纳斯成为首位冠军。自设立以来，该级别仅有7位冠军，显示出极高的竞争门槛和统治难度。
+                </p>
+                <p class="mb-6">
+                    从历史数据来看，草量级冠军的统治期呈现出明显的递减趋势：
+                </p>
+                
+                <!-- 冠军统治期图表 -->
+                <div class="mb-6">
+                    <canvas id="championshipReignChart" height="300"></canvas>
+                </div>
+                
+                <ul class="space-y-2 mb-4">
+                    <li class="flex items-start">
+                        <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                        <span><strong>乔安娜·耶德尔泽西克</strong>（2015-2017）：统治期966天，5次成功卫冕，创造了该级别最长统治纪录</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                        <span><strong>罗斯·娜玛尤纳斯</strong>（2017-2019）：统治期554天，2次卫冕</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                        <span><strong>卡拉·埃斯帕扎</strong>（2014年）：仅92天</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                        <span><strong>杰西卡·安德拉德</strong>（2019年）：112天</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                        <span><strong>张伟丽</strong>（2019-2020，2022-2025）：两次统治期合计超过2年，4次成功卫冕</span>
+                    </li>
+                </ul>
+                <p>
+                    这种趋势反映出该级别竞争的日益激烈，冠军更迭速度加快，对选手的综合实力要求越来越高。
+                </p>
+            </div>
+            
+            <!-- 竞争格局的当代特征 -->
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center mr-2 text-primary">2</span>
+                    竞争格局的当代特征
+                </h3>
+                <p class="mb-4">
+                    截至2025年10月，女子草量级呈现出<strong class="text-primary">多极化竞争格局</strong>。根据最新排名，除了即将争夺冠军的两位选手外，该级别还包括：
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 card-hover">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-semibold">闫晓楠</h4>
+                            <span class="bg-primary/20 text-primary text-xs px-2 py-1 rounded">第2位</span>
+                        </div>
+                        <p class="text-sm text-muted">战绩：18-5-0-1</p>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 card-hover">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-semibold">阿曼达·莱莫斯</h4>
+                            <span class="bg-primary/20 text-primary text-xs px-2 py-1 rounded">第4位</span>
+                        </div>
+                        <p class="text-sm text-muted">战绩：15-5-1-0</p>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 card-hover">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-semibold">杰西卡·安德拉德</h4>
+                            <span class="bg-primary/20 text-primary text-xs px-2 py-1 rounded">第5位</span>
+                        </div>
+                        <p class="text-sm text-muted">战绩：27-17-0-0</p>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 card-hover">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-semibold">卢皮塔·戈迪内斯</h4>
+                            <span class="bg-primary/20 text-primary text-xs px-2 py-1 rounded">第6位</span>
+                        </div>
+                        <p class="text-sm text-muted">战绩：14-5-0-0</p>
+                    </div>
+                </div>
+                
+                <p class="mb-4">
+                    这种格局的形成与张伟丽的长期统治密切相关。她在2023年和2024年分别战胜阿曼达·莱莫斯和闫晓楠，展现出强大的统治力。然而，随着她向蝇量级的挑战，女子草量级进入了一个<strong class="text-primary">权力真空期</strong>，为新生代选手创造了机会。
+                </p>
+                
+                <!-- 当前排名表 -->
+                <div class="overflow-x-auto mt-6">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-darker">
+                                <th class="px-4 py-3 text-left border-b border-gray-800">排名</th>
+                                <th class="px-4 py-3 text-left border-b border-gray-800">选手</th>
+                                <th class="px-4 py-3 text-left border-b border-gray-800">战绩</th>
+                                <th class="px-4 py-3 text-left border-b border-gray-800">状态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800">1</td>
+                                <td class="px-4 py-3 border-b border-gray-800">张伟丽</td>
+                                <td class="px-4 py-3 border-b border-gray-800">25-3-0-0</td>
+                                <td class="px-4 py-3 border-b border-gray-800"><span class="text-yellow-500">已放弃冠军</span></td>
+                            </tr>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800">2</td>
+                                <td class="px-4 py-3 border-b border-gray-800">闫晓楠</td>
+                                <td class="px-4 py-3 border-b border-gray-800">18-5-0-1</td>
+                                <td class="px-4 py-3 border-b border-gray-800"><span class="text-green-500">现役</span></td>
+                            </tr>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800">3</td>
+                                <td class="px-4 py-3 border-b border-gray-800">塔蒂亚娜·苏亚雷斯</td>
+                                <td class="px-4 py-3 border-b border-gray-800">10-0-0-0</td>
+                                <td class="px-4 py-3 border-b border-gray-800"><span class="text-green-500">现役</span></td>
+                            </tr>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800">4</td>
+                                <td class="px-4 py-3 border-b border-gray-800">阿曼达·莱莫斯</td>
+                                <td class="px-4 py-3 border-b border-gray-800">15-5-1-0</td>
+                                <td class="px-4 py-3 border-b border-gray-800"><span class="text-green-500">现役</span></td>
+                            </tr>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800">5</td>
+                                <td class="px-4 py-3 border-b border-gray-800">杰西卡·安德拉德</td>
+                                <td class="px-4 py-3 border-b border-gray-800">27-17-0-0</td>
+                                <td class="px-4 py-3 border-b border-gray-800"><span class="text-green-500">现役</span></td>
+                            </tr>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800">6</td>
+                                <td class="px-4 py-3 border-b border-gray-800">麦肯齐·邓恩</td>
+                                <td class="px-4 py-3 border-b border-gray-800">15-5-0-0</td>
+                                <td class="px-4 py-3 border-b border-gray-800"><span class="text-blue-500">冠军挑战者</span></td>
+                            </tr>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800">7</td>
+                                <td class="px-4 py-3 border-b border-gray-800">卢皮塔·戈迪内斯</td>
+                                <td class="px-4 py-3 border-b border-gray-800">14-5-0-0</td>
+                                <td class="px-4 py-3 border-b border-gray-800"><span class="text-green-500">现役</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 两位选手职业生涯深度解析 -->
+        <section id="fighters" class="mb-16 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3">
+                    <i class="fa fa-user-circle text-primary"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold">两位选手职业生涯深度解析</h2>
+            </div>
+            
+            <!-- 选手对比卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <!-- 扬迪罗巴卡片 -->
+                <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg border border-primary/30">
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-6 mb-6">
+                        <div class="w-28 h-28 rounded-full bg-primary/20 flex items-center justify-center">
+                            <i class="fa fa-female text-5xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-1">维尔娜·扬迪罗巴</h3>
+                            <p class="text-muted mb-2">1988年5月30日 | 5'3" | 臂展64"</p>
+                            <div class="flex items-center space-x-4">
+                                <div>
+                                    <p class="text-3xl font-bold text-primary">19-3</p>
+                                    <p class="text-sm text-muted">职业战绩</p>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-bold text-primary">14</p>
+                                    <p class="text-sm text-muted">降服胜利</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-lg font-semibold mb-3">职业生涯阶段</h4>
+                    <div class="overflow-x-auto mb-6">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-darker">
+                                    <th class="px-4 py-2 text-left border-b border-gray-800">阶段</th>
+                                    <th class="px-4 py-2 text-left border-b border-gray-800">时间跨度</th>
+                                    <th class="px-4 py-2 text-left border-b border-gray-800">战绩</th>
+                                    <th class="px-4 py-2 text-left border-b border-gray-800">关键事件</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="hover:bg-darker/50">
+                                    <td class="px-4 py-2 border-b border-gray-800">初期适应</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2019-2020</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2胜2负</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-sm">UFC首秀负于卡拉·埃斯帕扎</td>
+                                </tr>
+                                <tr class="hover:bg-darker/50">
+                                    <td class="px-4 py-2 border-b border-gray-800">首次巅峰</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2020-2021</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2胜1负</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-sm">战胜赫瑞格获"最佳表现奖"</td>
+                                </tr>
+                                <tr class="hover:bg-darker/50">
+                                    <td class="px-4 py-2 border-b border-gray-800">调整期</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2021-2022</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2胜1负</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-sm">战胜村田加奈子，负于里巴斯</td>
+                                </tr>
+                                <tr class="hover:bg-darker/50">
+                                    <td class="px-4 py-2 border-b border-gray-800">强势崛起</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2023-2025</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-primary font-semibold">5胜0负</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-sm">连续战胜罗德里格斯、戈迪内斯、莱莫斯、闫晓楠</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="bg-darker rounded-lg p-4 mb-6">
+                        <h4 class="font-semibold mb-2 flex items-center">
+                            <i class="fa fa-star text-yellow-500 mr-2"></i>
+                            近期亮点
+                        </h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                                <span>2024年7月：第二回合以十字固降服前冠军挑战者阿曼达·莱莫斯，获"2024年度最佳降服"</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                                <span>2025年4月：以30-27的一致判定战胜中国选手闫晓楠</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                                <span>近期5连胜，技术进步和竞技状态显著提升</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <h4 class="text-lg font-semibold mb-3">技术特点</h4>
+                    <ul class="space-y-2 mb-4">
+                        <li class="flex items-start">
+                            <i class="fa fa-fighter-jet text-primary mt-1 mr-2"></i>
+                            <span><strong>地面技术</strong>：职业生涯14次降服胜利，占总胜利数的63.6%</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-fighter-jet text-primary mt-1 mr-2"></i>
+                            <span><strong>摔跤能力</strong>：平均每15分钟2.37次抱摔，成功率33%，防摔成功率73%</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-fighter-jet text-primary mt-1 mr-2"></i>
+                            <span><strong>打击技术</strong>：每分钟1.97次有效打击，准确率38%，每分钟承受2.55次打击</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-fighter-jet text-primary mt-1 mr-2"></i>
+                            <span><strong>体能优势</strong>：拥有出色的心肺功能，能够在5回合保持高强度输出</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- 邓恩卡片 -->
+                <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg border border-secondary/30">
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-6 mb-6">
+                        <div class="w-28 h-28 rounded-full bg-secondary/20 flex items-center justify-center">
+                            <i class="fa fa-female text-5xl text-secondary"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-1">麦肯齐·邓恩</h3>
+                            <p class="text-muted mb-2">1993年3月24日 | 5'4" | 臂展63"</p>
+                            <div class="flex items-center space-x-4">
+                                <div>
+                                    <p class="text-3xl font-bold text-secondary">15-5</p>
+                                    <p class="text-sm text-muted">职业战绩</p>
+                                </div>
+                                <div>
+                                    <p class="text-3xl font-bold text-secondary">8</p>
+                                    <p class="text-sm text-muted">降服胜利</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-lg font-semibold mb-3">职业生涯阶段</h4>
+                    <div class="overflow-x-auto mb-6">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-darker">
+                                    <th class="px-4 py-2 text-left border-b border-gray-800">阶段</th>
+                                    <th class="px-4 py-2 text-left border-b border-gray-800">时间跨度</th>
+                                    <th class="px-4 py-2 text-left border-b border-gray-800">战绩</th>
+                                    <th class="px-4 py-2 text-left border-b border-gray-800">关键事件</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="hover:bg-darker/50">
+                                    <td class="px-4 py-2 border-b border-gray-800">早期成长</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2016-2018</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">5胜0负</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-sm">职业首秀5连胜，3次降服胜利</td>
+                                </tr>
+                                <tr class="hover:bg-darker/50">
+                                    <td class="px-4 py-2 border-b border-gray-800">UFC适应期</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2018-2020</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2胜1负</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-sm">UFC首秀分歧判定胜尤德尔</td>
+                                </tr>
+                                <tr class="hover:bg-darker/50">
+                                    <td class="px-4 py-2 border-b border-gray-800">巅峰期</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2020-2021</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">4胜0负</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-sm">连续战胜西弗斯、马科斯、扬迪罗巴</td>
+                                </tr>
+                                <tr class="hover:bg-darker/50">
+                                    <td class="px-4 py-2 border-b border-gray-800">产后复出期</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2021-2023</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">3胜4负</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-sm">产女归来后状态下滑</td>
+                                </tr>
+                                <tr class="hover:bg-darker/50">
+                                    <td class="px-4 py-2 border-b border-gray-800">状态回升期</td>
+                                    <td class="px-4 py-2 border-b border-gray-800">2023-2025</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-secondary font-semibold">2胜1负</td>
+                                    <td class="px-4 py-2 border-b border-gray-800 text-sm">胜戈迪内斯，胜里巴斯复仇成功</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="bg-darker rounded-lg p-4 mb-6">
+                        <h4 class="font-semibold mb-2 flex items-center">
+                            <i class="fa fa-star text-yellow-500 mr-2"></i>
+                            近期亮点
+                        </h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                                <span>2025年1月11日：第三回合4分56秒以手臂三角绞降服阿曼达·里巴斯，成功复仇</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                                <span>2024年8月：一致判定战胜卢皮塔·戈迪内斯，重回冠军竞争行列</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check text-green-500 mt-1 mr-2"></i>
+                                <span>产后复出后加强了体能训练和打击技术，技术更加全面</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <h4 class="text-lg font-semibold mb-3">技术特点</h4>
+                    <ul class="space-y-2 mb-4">
+                        <li class="flex items-start">
+                            <i class="fa fa-fighter-jet text-secondary mt-1 mr-2"></i>
+                            <span><strong>柔术技术</strong>：职业生涯8次降服胜利，占总胜利数的53.3%</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-fighter-jet text-secondary mt-1 mr-2"></i>
+                            <span><strong>打击技术</strong>：每分钟3.31次有效打击，准确率40%，每分钟承受3.90次打击</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-fighter-jet text-secondary mt-1 mr-2"></i>
+                            <span><strong>摔跤能力</strong>：平均每15分钟0.89次抱摔，成功率17%，防摔成功率仅25%</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-fighter-jet text-secondary mt-1 mr-2"></i>
+                            <span><strong>战术智慧</strong>：近年来打击技术和比赛智商都有明显提升</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 技术对比图表 -->
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg">
+                <h3 class="text-xl font-bold mb-6 text-center">两位选手技术统计对比</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <canvas id="skillsRadarChart" height="300"></canvas>
+                    </div>
+                    <div>
+                        <canvas id="strikingWrestlingChart" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 历史对阵与级别竞争分析 -->
+        <section id="matchup" class="mb-16 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3">
+                    <i class="fa fa-refresh text-primary"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold">历史对阵与级别竞争分析</h2>
+            </div>
+            
+            <!-- 2020年首次交锋的深度解读 -->
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center mr-2 text-primary">1</span>
+                    2020年首次交锋的深度解读
+                </h3>
+                <p class="mb-4">
+                    扬迪罗巴与邓恩曾在<strong class="text-primary">2020年12月12日</strong>的UFC 256中有过一次交锋，这场比赛为我们理解两人的对战风格提供了重要参考。
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800">
+                        <h4 class="font-semibold mb-3 text-center">第一回合</h4>
+                        <p class="text-sm">
+                            邓恩主动出击，展现出令人意外的站立打击能力，多次命中扬迪罗巴。扬迪罗巴虽然在打击上处于劣势，但在回合末尾展现出更好的体能状态。
+                        </p>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800">
+                        <h4 class="font-semibold mb-3 text-center">第二回合</h4>
+                        <p class="text-sm">
+                            扬迪罗巴开始掌控局面，一记膝盖可能导致邓恩鼻子骨折。邓恩在被动情况下拉防守，试图通过柔术扭转局势。
+                        </p>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800">
+                        <h4 class="font-semibold mb-3 text-center">第三回合</h4>
+                        <p class="text-sm">
+                            双方展开激烈对攻，扬迪罗巴在最后时刻尝试降服，但邓恩成功防守。最终邓恩以29-28的一致判定获胜。
+                        </p>
+                    </div>
+                </div>
+                
+                <h4 class="text-lg font-semibold mb-3">关键数据对比</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-darker rounded-lg p-4">
+                        <h5 class="font-semibold mb-2 text-secondary">麦肯齐·邓恩</h5>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between">
+                                <span>有效打击</span>
+                                <span class="font-semibold">82次命中63次 (76.8%)</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>抱摔成功</span>
+                                <span class="font-semibold">1次</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>控制时间</span>
+                                <span class="font-semibold">2分34秒</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>最终判定</span>
+                                <span class="font-semibold text-green-500">胜 (29-28×3)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4">
+                        <h5 class="font-semibold mb-2 text-primary">维尔娜·扬迪罗巴</h5>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between">
+                                <span>有效打击</span>
+                                <span class="font-semibold">63次命中29次 (46.0%)</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>抱摔成功</span>
+                                <span class="font-semibold">0次</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>控制时间</span>
+                                <span class="font-semibold">2分44秒</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>最终判定</span>
+                                <span class="font-semibold text-red-500">负</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-darker rounded-lg p-4">
+                    <h4 class="font-semibold mb-2">比赛启示</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-sm pl-2">
+                        <li>邓恩在站立打击上具有<strong>爆发力优势</strong>，能够在短时间内造成有效伤害</li>
+                        <li>扬迪罗巴在<strong>体能分配</strong>上更加合理，随着比赛进行表现越来越好</li>
+                        <li>两人在地面技术上都具备威胁，但扬迪罗巴在控制时间上略占优势</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- 对阵共同对手的表现对比 -->
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center mr-2 text-primary">2</span>
+                    对阵共同对手的表现对比
+                </h3>
+                <p class="mb-6">
+                    通过分析两位选手对阵相同对手的表现，我们可以更客观地评估她们的相对实力：
+                </p>
+                
+                <div class="overflow-x-auto mb-6">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-darker">
+                                <th class="px-4 py-3 text-left border-b border-gray-800">共同对手</th>
+                                <th class="px-4 py-3 text-left border-b border-gray-800">对阵扬迪罗巴</th>
+                                <th class="px-4 py-3 text-left border-b border-gray-800">对阵邓恩</th>
+                                <th class="px-4 py-3 text-left border-b border-gray-800">对比分析</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800 font-medium">阿曼达·莱莫斯</td>
+                                <td class="px-4 py-3 border-b border-gray-800">
+                                    <span class="text-sm">2024年7月：</span><br>
+                                    <span class="text-green-500 font-medium">第二回合4:48手臂三角绞降服</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-800">
+                                    <span class="text-sm">2024年2月：</span><br>
+                                    <span class="text-red-500 font-medium">一致判定负于莱莫斯(29-28×3)</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-800 text-sm">
+                                    扬迪罗巴明显占优，且是以终结方式获胜
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800 font-medium">阿曼达·里巴斯</td>
+                                <td class="px-4 py-3 border-b border-gray-800">
+                                    <span class="text-sm">2021年10月：</span><br>
+                                    <span class="text-red-500 font-medium">一致判定负于里巴斯</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-800">
+                                    <span class="text-sm">2025年1月：</span><br>
+                                    <span class="text-green-500 font-medium">第三回合4:56手臂三角绞降服</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-800 text-sm">
+                                    邓恩实现复仇，显示其技术进步
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800 font-medium">安吉拉·希尔</td>
+                                <td class="px-4 py-3 border-b border-gray-800">
+                                    <span class="text-sm">2022年5月：</span><br>
+                                    <span class="text-green-500 font-medium">一致判定战胜希尔</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-800">
+                                    <span class="text-sm">2023年5月：</span><br>
+                                    <span class="text-green-500 font-medium">一致判定战胜希尔</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-800 text-sm">
+                                    两人都战胜了希尔，但邓恩用时更长(5回合vs3回合)
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-darker/50">
+                                <td class="px-4 py-3 border-b border-gray-800 font-medium">卢皮塔·戈迪内斯</td>
+                                <td class="px-4 py-3 border-b border-gray-800">
+                                    <span class="text-sm">2024年3月：</span><br>
+                                    <span class="text-green-500 font-medium">一致判定战胜戈迪内斯</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-800">
+                                    <span class="text-sm">2024年8月：</span><br>
+                                    <span class="text-green-500 font-medium">一致判定战胜戈迪内斯</span>
+                                </td>
+                                <td class="px-4 py-3 border-b border-gray-800 text-sm">
+                                    两人都以判定获胜，表现相当
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="bg-darker rounded-lg p-4">
+                    <h4 class="font-semibold mb-2">关键发现</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-circle-right text-primary mt-1 mr-2"></i>
+                            <span>扬迪罗巴在对阵顶级选手时表现更加稳定，特别是在对阵莱莫斯时展现出了强大的终结能力</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-circle-right text-primary mt-1 mr-2"></i>
+                            <span>邓恩在对阵实力相近的选手时胜率较高，但在面对真正的强敌时显得力不从心</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-arrow-circle-right text-primary mt-1 mr-2"></i>
+                            <span>两人在对阵中下游选手时都能轻松获胜，显示出她们在该级别确实处于顶尖水平</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- 女子草量级当前竞争态势 -->
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center mr-2 text-primary">3</span>
+                    女子草量级当前竞争态势
+                </h3>
+                <p class="mb-6">
+                    根据最新的官方排名，女子草量级呈现出<strong class="text-primary">前所未有的竞争激烈程度</strong>：
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3 flex-shrink-0">
+                            <span class="font-bold text-primary">1</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">张伟丽</h4>
+                            <p class="text-sm text-muted">25-3-0-0 | 已放弃冠军挑战蝇量级</p>
+                        </div>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3 flex-shrink-0">
+                            <span class="font-bold text-primary">2</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">闫晓楠</h4>
+                            <p class="text-sm text-muted">18-5-0-1 | 中国选手</p>
+                        </div>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3 flex-shrink-0">
+                            <span class="font-bold text-primary">3</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">塔蒂亚娜·苏亚雷斯</h4>
+                            <p class="text-sm text-muted">10-0-0-0 | 不败战绩</p>
+                        </div>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3 flex-shrink-0">
+                            <span class="font-bold text-primary">4</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">阿曼达·莱莫斯</h4>
+                            <p class="text-sm text-muted">15-5-1-0 | 前冠军挑战者</p>
+                        </div>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3 flex-shrink-0">
+                            <span class="font-bold text-primary">5</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">杰西卡·安德拉德</h4>
+                            <p class="text-sm text-muted">27-17-0-0 | 前冠军</p>
+                        </div>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800 flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3 flex-shrink-0">
+                            <span class="font-bold text-primary">6</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold">麦肯齐·邓恩</h4>
+                            <p class="text-sm text-muted">15-5-0-0 | 本次冠军挑战者</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-darker rounded-lg p-5 mb-6 border-l-4 border-yellow-500">
+                    <h4 class="font-semibold mb-2 flex items-center">
+                        <i class="fa fa-exclamation-triangle text-yellow-500 mr-2"></i>
+                        特别关注
+                    </h4>
+                    <p class="text-sm">
+                        排名第3的塔蒂亚娜·苏亚雷斯至今保持<strong class="text-yellow-500">不败战绩（10-0）</strong>，她的存在为女子草量级增添了更多不确定性。如果本次冠军战的胜者想要长期保持冠军地位，很可能需要面对这位"终结者"的挑战。
+                    </p>
+                </div>
+                
+                <p class="mb-4">
+                    从竞争格局来看，女子草量级已经从张伟丽的"一枝独秀"转变为"百花齐放"的局面。这种变化既是机遇也是挑战——对于新科冠军而言，每一次卫冕都可能面对不同风格的强敌，需要具备更强的适应能力。
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-darker rounded-lg p-4">
+                        <h4 class="font-semibold mb-3">张伟丽时代特征</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span>长期稳定统治（两次合计超过2年）</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span>4次成功卫冕，击败多位顶级挑战者</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                <span>级别竞争格局相对稳定</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4">
+                        <h4 class="font-semibold mb-3">新时代特征</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                                <span>多极化竞争格局，没有明显统治者</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                                <span>多为技术全面型选手，风格多样化</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-check-circle text-blue-500 mt-1 mr-2"></i>
+                                <span>冠军更迭可能更加频繁</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 专家观点与预测模型 -->
+        <section id="prediction" class="mb-16 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3">
+                    <i class="fa fa-bar-chart text-primary"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold">专家观点与预测模型</h2>
+            </div>
+            
+            <!-- 博彩市场的态度转变 -->
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center mr-2 text-primary">1</span>
+                    博彩市场的态度转变
+                </h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-6">
+                    <div>
+                        <canvas id="oddsChart" height="250"></canvas>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">赔率变化分析</h4>
+                        <p class="mb-4 text-sm">
+                            这种变化反映了<strong class="text-primary">28.2%的投注倾向转移</strong>，显示出专业投注者对邓恩获胜可能性的重新评估。市场的这种调整通常基于以下因素：
+                        </p>
+                        <ul class="space-y-2 text-sm mb-4">
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                <span>邓恩近期状态回升的表现</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                <span>她在2020年战胜扬迪罗巴的历史战绩</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                <span>对两位选手技术进步的专业评估</span>
+                            </li>
+                        </ul>
+                        <div class="bg-darker rounded-lg p-3 text-sm">
+                            <p class="font-medium mb-1">赔率说明：</p>
+                            <p>-215 表示需要投注215单位才能赢得100单位（热门）</p>
+                            <p>+164 表示投注100单位可赢得164单位（冷门）</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 知名分析师观点汇总 -->
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center mr-2 text-primary">2</span>
+                    知名分析师观点汇总
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-darker rounded-lg p-5 border-l-4 border-primary">
+                        <div class="flex items-center mb-3">
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mr-3">
+                                <i class="fa fa-user text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Din Thomas</h4>
+                                <p class="text-sm text-muted">UFC知名分析师</p>
+                            </div>
+                        </div>
+                        <p class="text-sm mb-3">
+                            这位UFC知名分析师认为这场比赛"不够重要"，但他明确表示邓恩会"轻松获胜"。
+                        </p>
+                        <p class="text-sm italic">
+                            "邓恩的打击力度不输于该级别任何人，柔术技术也与任何人相当，而且她体能充沛，从不疲倦"
+                        </p>
+                        <p class="text-sm mt-2">
+                            Thomas特别强调，如果邓恩认真对待这场比赛，她应该能够轻松获胜。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-darker rounded-lg p-5 border-l-4 border-secondary">
+                        <div class="flex items-center mb-3">
+                            <div class="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mr-3">
+                                <i class="fa fa-globe text-secondary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">专业预测网站</h4>
+                                <p class="text-sm text-muted">综合分析观点</p>
+                            </div>
+                        </div>
+                        <p class="text-sm mb-3">
+                            多数专业预测网站认为这将是一场<strong class="text-secondary">势均力敌的比赛</strong>：
+                        </p>
+                        <ul class="space-y-1 text-sm mb-3">
+                            <li class="flex items-start">
+                                <i class="fa fa-circle text-xs text-primary mt-1.5 mr-2"></i>
+                                <span>扬迪罗巴的优势：持续的摔跤输出、冠军赛经验、体能优势</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-circle text-xs text-secondary mt-1.5 mr-2"></i>
+                                <span>邓恩的优势：高水平的柔术转换能力、打击技术进步、历史对阵优势</span>
+                            </li>
+                        </ul>
+                        <p class="text-sm">
+                            网站普遍预测比赛将打满5回合，最终以判定方式结束。
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-darker rounded-lg p-5">
+                    <div class="flex items-center mb-3">
+                        <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center mr-3">
+                            <i class="fa fa-users text-accent text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">教练群体观点</h4>
+                            <p class="text-sm text-muted">战术分析视角</p>
+                        </div>
+                    </div>
+                    <p class="text-sm mb-3">
+                        参与分析的教练们普遍认为，两位选手的<strong class="text-accent">柔术技术都达到了100%的顶级水平</strong>，且采用相似的缠斗风格。但在具体技术细节上，扬迪罗巴在摔跤和进入内围方面略胜一筹，而邓恩更擅长通过打击创造机会。
+                    </p>
+                    <p class="text-sm italic">
+                        "扬迪罗巴在摔跤技术上略胜一筹，更擅长进入内围和将对手放倒，而邓恩则更倾向于通过打击创造机会然后拉防守"
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 基于历史数据的预测模型 -->
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg">
+                <h3 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center mr-2 text-primary">3</span>
+                    基于历史数据的预测模型
+                </h3>
+                <p class="mb-6">
+                    综合历史数据、技术分析和专家观点，我们可以构建一个<strong class="text-primary">多维度预测模型</strong>：
+                </p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4 text-center">胜利概率评估</h4>
+                        <canvas id="winProbabilityChart" height="250"></canvas>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">可能的获胜方式</h4>
+                        
+                        <div class="bg-darker rounded-lg p-4 mb-4">
+                            <h5 class="font-semibold mb-2 text-primary">扬迪罗巴获胜路径（60%可能性）</h5>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex justify-between">
+                                    <span>通过持续的抱摔控制比赛节奏</span>
+                                    <span class="font-semibold">40%</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>在站立对攻中寻找机会KO/TKO</span>
+                                    <span class="font-semibold">15%</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>地面降服</span>
+                                    <span class="font-semibold">5%</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-darker rounded-lg p-4">
+                            <h5 class="font-semibold mb-2 text-secondary">邓恩获胜路径（40%可能性）</h5>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex justify-between">
+                                    <span>在早期通过爆发性打击KO/TKO</span>
+                                    <span class="font-semibold">20%</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>地面降服</span>
+                                    <span class="font-semibold">15%</span>
+                                </li>
+                                <li class="flex justify-between">
+                                    <span>判定获胜</span>
+                                    <span class="font-semibold">5%</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800">
+                        <h4 class="font-semibold mb-2 text-center">第1-2回合</h4>
+                        <p class="text-sm text-center">
+                            邓恩可能占据主动，利用打击优势，尝试在早期结束比赛
+                        </p>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800">
+                        <h4 class="font-semibold mb-2 text-center">第3回合</h4>
+                        <p class="text-sm text-center">
+                            比赛可能进入均势，双方开始调整战术，寻找对手弱点
+                        </p>
+                    </div>
+                    <div class="bg-darker rounded-lg p-4 border border-gray-800">
+                        <h4 class="font-semibold mb-2 text-center">第4-5回合</h4>
+                        <p class="text-sm text-center">
+                            扬迪罗巴的体能优势开始显现，可能加大进攻，掌控比赛节奏
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-darker rounded-lg p-5">
+                    <h4 class="font-semibold mb-3">决定性因素</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-sm pl-2">
+                        <li>扬迪罗巴能否成功实施抱摔并控制地面</li>
+                        <li>邓恩能否在早期创造KO机会</li>
+                        <li>双方在地面的攻防转换能力</li>
+                        <li>体能分配对比赛后期的影响</li>
+                        <li>心理因素和比赛专注度</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结论与展望 -->
+        <section id="conclusion" class="mb-16 scroll-mt-20">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center mr-3">
+                    <i class="fa fa-flag-checkered text-primary"></i>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-bold">结论与展望</h2>
+            </div>
+            
+            <div class="bg-dark rounded-xl p-6 md:p-8 shadow-lg">
+                <p class="mb-6">
+                    通过深入分析UFC女子草量级的历史演变、两位选手的职业生涯轨迹、技术特点对比以及市场观点，我们可以得出以下核心结论：
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-darker rounded-lg p-5 border-t-4 border-primary">
+                        <h3 class="text-lg font-bold mb-3 text-primary">扬迪罗巴获胜因素</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fa fa-plus-circle text-green-500 mt-1 mr-2"></i>
+                                <span>近期5连胜的强势状态和技术进步</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-plus-circle text-green-500 mt-1 mr-2"></i>
+                                <span>更强的摔跤能力和防摔能力</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-plus-circle text-green-500 mt-1 mr-2"></i>
+                                <span>出色的体能储备和冠军赛经验</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-plus-circle text-green-500 mt-1 mr-2"></i>
+                                <span>在对阵共同强敌（如莱莫斯）时的更好表现</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-darker rounded-lg p-5 border-t-4 border-secondary">
+                        <h3 class="text-lg font-bold mb-3 text-secondary">邓恩获胜因素</h3>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-start">
+                                <i class="fa fa-plus-circle text-green-500 mt-1 mr-2"></i>
+                                <span>2020年战胜扬迪罗巴的心理优势</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-plus-circle text-green-500 mt-1 mr-2"></i>
+                                <span>近年来打击技术的明显提升</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-plus-circle text-green-500 mt-1 mr-2"></i>
+                                <span>顶级的柔术转换能力</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-plus-circle text-green-500 mt-1 mr-2"></i>
+                                <span>博彩市场的投注倾向转移显示专业人士对她的认可</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <h3 class="text-lg font-bold mb-4">比赛看点</h3>
+                        <div class="bg-darker rounded-lg p-4 mb-4">
+                            <p class="text-sm mb-3">
+                                这场比赛最值得关注的将是两位顶级柔术选手的地面博弈。预计比赛将呈现以下特点：
+                            </p>
+                            <ol class="list-decimal list-inside space-y-2 text-sm pl-2">
+                                <li>扬迪罗巴会主动寻求抱摔，试图通过地面控制消耗邓恩体力</li>
+                                <li>邓恩会利用站立打击创造机会，寻找KO可能或突然拉防守</li>
+                                <li>地面的攻防转换将是比赛的核心，双方都可能在地面创造终结机会</li>
+                                <li>体能分配将在第4、5回合发挥关键作用</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-darker rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">观赛建议</h4>
+                            <p class="text-sm mb-2">
+                                对于拳迷而言，这场比赛不仅是一场冠军争夺战，更是女子草量级新时代的开端。建议重点关注：
+                            </p>
+                            <ul class="space-y-1 text-sm">
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                    <span>双方的战术执行情况</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                    <span>关键回合的转折点</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                    <span>体能
